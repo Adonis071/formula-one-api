@@ -2,12 +2,12 @@
   "name": "minimal-api-f1",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.ts",
   "scripts": {
-    "dist": "tsup src",
+    "dist": "tsup src/server.ts",
     "start:dev": "tsx --env-file=.env src/server.ts",
     "start:watch": "tsx watch --env-file=.env  src/server.ts",
-    "start:dist": "npm run dist && node dist/src/index.js"
+    "start:dist": "npm run dist && node --env-file=.env dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +22,7 @@
     "esbuild@0.19.12": true
   },
   "dependencies": {
+    "@fastify/cors": "^11.4.3",
     "fastify": "^5.12.8"
   }
 }

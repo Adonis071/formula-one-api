@@ -1,8 +1,12 @@
 import {fastify} from "fastify"
+import cors from "@fastify/cors"
 
 const PORT = process.env.PORT
 
 const server = fastify({logger: true})
+server.register(cors,{
+  origin: "*",
+})
 
 const drivers: Drivers[] = [
   { id: "1", name: "Lando Norris", team: "McLaren" },
